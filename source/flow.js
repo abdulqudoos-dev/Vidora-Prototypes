@@ -1,6 +1,6 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{const b=await chromium.launch();
-for(const f of fs.readdirSync('dist').filter(f=>/^0\d/.test(f))){
+for(const f of fs.readdirSync('dist').filter(f=>/^0[1-9]/.test(f))){
  for (const vp of [{width:1440,height:900},{width:390,height:844}]) {
  const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+process.cwd()+'/dist/'+f); await p.waitForTimeout(500);
@@ -38,5 +38,5 @@ for(const f of fs.readdirSync('dist').filter(f=>/^0\d/.test(f))){
  console.log(f, vp.width, log.join(' | '), errs.length?'ERR '+errs.join(';'):'');
  await p.close();}}
  // tablet overflow
- for(const f of fs.readdirSync('dist').filter(f=>/^0\d/.test(f))) for (const w of [768,1024]) { const p=await b.newPage({viewport:{width:w,height:900}}); await p.goto('file://'+process.cwd()+'/dist/'+f); await p.waitForTimeout(300); const bad=[]; for(const v of ['home','identity','image','video','voice','studio','library']){await p.evaluate(v=>Vidora.go(v),v);await p.waitForTimeout(150); const sw=await p.evaluate(()=>document.documentElement.scrollWidth); if(sw>w+2) bad.push(v+':'+sw);} if(bad.length) console.log('overflow',f,w,bad.join(' ')); await p.close(); }
+ for(const f of fs.readdirSync('dist').filter(f=>/^0[1-9]/.test(f))) for (const w of [768,1024]) { const p=await b.newPage({viewport:{width:w,height:900}}); await p.goto('file://'+process.cwd()+'/dist/'+f); await p.waitForTimeout(300); const bad=[]; for(const v of ['home','identity','image','video','voice','studio','library']){await p.evaluate(v=>Vidora.go(v),v);await p.waitForTimeout(150); const sw=await p.evaluate(()=>document.documentElement.scrollWidth); if(sw>w+2) bad.push(v+':'+sw);} if(bad.length) console.log('overflow',f,w,bad.join(' ')); await p.close(); }
 await b.close();})();

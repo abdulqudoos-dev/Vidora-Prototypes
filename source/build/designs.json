@@ -1,5 +1,24 @@
 [
  {
+  "id": "00-redesign",
+  "n": "00",
+  "name": "Vidora",
+  "tag": "The full website, redesigned",
+  "url": "./redesign/",
+  "desc": "A polished redesign of every page on usevidora.com: the template feed, the whole sign-up and password flow, share pages, and the full dashboard \u2014 Assistant, Identity, Image, Video, Voice, Editing Studio, Subscriptions, History and Settings. Web and mobile.",
+  "nav": "Grouped sidebar \u00b7 floating mobile tab bar with Create",
+  "type": "Bricolage Grotesque + Inter",
+  "best": "Shipping the real product",
+  "sw": [
+   "#07070a",
+   "#15151d",
+   "#9758ff",
+   "#3ee0ff",
+   "#f6f5fa"
+  ],
+  "path": "./redesign/"
+ },
+ {
   "id": "01-obsidian",
   "n": "01",
   "name": "Obsidian",

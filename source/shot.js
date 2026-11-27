@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const only = process.argv.slice(2);
 const dist = path.join(__dirname, 'dist');
-const files = fs.readdirSync(dist).filter(f => f.endsWith('.html') && f !== 'index.html' && (!only.length || only.some(o => f.includes(o))));
+const files = fs.readdirSync(dist).filter(f => f.endsWith('.html') && f !== 'index.html' && !f.startsWith('00-') && (!only.length || only.some(o => f.includes(o))));
 const VIEWS = ['welcome', 'home', 'identity', 'image', 'video', 'voice', 'studio', 'library'];
 const prep = {
   identity: async p => { await p.evaluate(() => document.querySelector('[data-demo-upload="identity"]')?.click()); await p.waitForTimeout(1400); await p.evaluate(() => { const g = document.querySelector('[data-gen="identity"]'); if (g) g.dataset.state = 'done'; document.querySelectorAll('[data-gen="identity"] [data-reveal]').forEach(e => e.classList.add('revealed')); document.dispatchEvent(new CustomEvent('vidora:done', { detail: { key: 'identity' } })); }); },

@@ -6,7 +6,8 @@
     "build": "node build.js",
     "site": "bash build/site.sh ..",
     "shots": "node shot.js",
-    "test": "node flow.js && node overflow.js"
+    "test": "node flow.js && node overflow.js && node redesign-flow.js",
+    "redesign": "python3 build/media.py && node build.js 00 && node redesign-shots.js && python3 build/redesign_thumbs.py"
   },
   "keywords": [],
   "author": "",
